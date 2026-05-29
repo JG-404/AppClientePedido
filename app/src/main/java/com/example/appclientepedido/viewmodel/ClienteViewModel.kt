@@ -1,5 +1,6 @@
 package com.example.appclientepedido.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.appclientepedido.model.Cliente
@@ -34,14 +35,18 @@ class ClienteViewModel : ViewModel() {
         }
     }
 
-    suspend fun adicionarCliente(nome: String, telefone:String, idCliente: String){
+    fun adicionarCliente(nome: String, telefone:String, idCliente: String){
         viewModelScope.launch {
             try{
                 val novoCliente = Cliente(idCliente = idCliente, nome = nome, telefone = telefone)
+
+                RetrofitAppApi.apiService.criarCliente(novoCliente)
             }
             catch (e : Exception){
 
             }
+
+            Log.d("BOTÂO", "Cliente criado")
         }
     }
 

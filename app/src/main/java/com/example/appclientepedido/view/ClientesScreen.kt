@@ -76,7 +76,7 @@ fun ClienteScreen(viewModel : ClienteViewModel = viewModel()){
         Button(
             onClick = {
                 if (nomeInput.isNotBlank() && telefoneInput.isNotBlank()){
-
+                    viewModel.adicionarCliente(nomeInput, telefoneInput, "xd")
                 }
             }
         ) {
