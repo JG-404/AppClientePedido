@@ -7,7 +7,9 @@ import com.example.appclientepedido.model.Cliente
 import com.example.appclientepedido.service.RetrofitAppApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
+import retrofit2.HttpException
 
 class ClienteViewModel : ViewModel() {
     val api = RetrofitAppApi.apiService
@@ -40,25 +42,33 @@ class ClienteViewModel : ViewModel() {
             try{
                 val novoCliente = Cliente(idCliente = idCliente, nome = nome, telefone = telefone)
 
-                RetrofitAppApi.apiService.criarCliente(novoCliente)
+                val response = api.criarCliente(novoCliente)
+
+                _clientes.value += novoCliente
+
+                Log.d("API: ", "Cliente adicionado com sucesso, $response")
             }
             catch (e : Exception){
-
+                e.printStackTrace()
             }
-
-            Log.d("BOTÂO", "Cliente criado")
+            finally {
+                _isLoading.value = false
+            }
         }
     }
 
-    suspend fun excluirCliente(id : Int){
-        try {
-            api.deletarCliente(id)
-        }
-        catch (e : Exception){
-            e.printStackTrace()
-        }
-        finally {
-            _isLoading.value = false
+    fun excluirCliente(id : Int){
+        viewModelScope.launch {
+            try {
+                val response = api.deletarCliente(id)
+                Log.d("API: ", "Cliente deletado com sucesso")
+            }
+            catch (e : HttpException){
+                e.printStackTrace()
+            }
+            finally {
+                _isLoading.value = false
+            }
         }
     }
 }

@@ -12,8 +12,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.appclientepedido.service.ClienteScreen
 import com.example.appclientepedido.ui.theme.AppClientePedidoTheme
+import com.example.appclientepedido.view.ProcurandoClienteScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -22,9 +26,28 @@ class MainActivity : ComponentActivity() {
         setContent {
             AppClientePedidoTheme {
                 Surface() {
-                    ClienteScreen()
+                    AppNavigation()
                 }
             }
+        }
+    }
+}
+
+@Composable
+fun AppNavigation() {
+    val navController = rememberNavController()
+
+    NavHost(
+        navController = navController,
+        startDestination = "menu"
+    ) {
+
+        composable ("menu") {
+            ClienteScreen(navController = navController)
+        }
+
+        composable ("procurar") {
+            ProcurandoClienteScreen(navController)
         }
     }
 }

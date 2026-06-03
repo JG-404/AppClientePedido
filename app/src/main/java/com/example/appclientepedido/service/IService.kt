@@ -2,6 +2,8 @@ package com.example.appclientepedido.service
 
 import com.example.appclientepedido.model.Cliente
 import com.example.appclientepedido.model.Pedido
+import com.google.gson.Gson
+import okhttp3.Response
 import retrofit2.http.*
 
 interface IService {
@@ -15,7 +17,7 @@ interface IService {
     suspend fun criarCliente(@Body cliente: Cliente): Cliente
 
     @PUT("clientes")
-    suspend fun atualizarClienet(@Path("id") id: Int, @Body cliente: Cliente): Cliente
+    suspend fun atualizarCliente(@Path("id") id: Int, @Body cliente: Cliente): Cliente
 
     @DELETE("clientes/{id}")
     suspend fun deletarCliente(@Path("id") id: Int): Cliente

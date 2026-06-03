@@ -1,5 +1,6 @@
 package com.example.appclientepedido.service
 
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,11 +35,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import com.example.appclientepedido.model.Cliente
 import com.example.appclientepedido.viewmodel.ClienteViewModel
 
 @Composable
-fun ClienteScreen(viewModel : ClienteViewModel = viewModel()){
+fun ClienteScreen(viewModel : ClienteViewModel = viewModel(), navController: NavController){
 
     var nomeInput by remember{ mutableStateOf("") }
 
@@ -50,6 +52,12 @@ fun ClienteScreen(viewModel : ClienteViewModel = viewModel()){
     Column(
         modifier = Modifier.padding(15.dp)
     ) {
+        Button(
+            onClick = {
+                navController.navigate("procurar")
+            }
+        ) { Text("Procurar Cliente") }
+
         Text("Gerenciamento de Clientes", fontSize = 20.sp)
 
         Spacer(modifier = Modifier.height(15.dp))
@@ -76,7 +84,7 @@ fun ClienteScreen(viewModel : ClienteViewModel = viewModel()){
         Button(
             onClick = {
                 if (nomeInput.isNotBlank() && telefoneInput.isNotBlank()){
-                    viewModel.adicionarCliente(nomeInput, telefoneInput, "xd")
+                    viewModel.adicionarCliente(nome = nomeInput, telefone = telefoneInput, idCliente = "xd")
                 }
             }
         ) {
@@ -111,7 +119,9 @@ fun ClienteScreen(viewModel : ClienteViewModel = viewModel()){
                                 Text(text = clientes.telefone, fontSize = 15.sp)
                             }
                             IconButton(
-                                onClick = {}
+                                onClick = {
+                                    viewModel.excluirCliente(clientes.idCliente.toInt())
+                                }
                             ) {
                                 Icon(
                                     Icons.Default.Delete,
