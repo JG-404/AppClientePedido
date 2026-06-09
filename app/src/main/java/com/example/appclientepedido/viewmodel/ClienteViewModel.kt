@@ -44,8 +44,6 @@ class ClienteViewModel : ViewModel() {
 
                 val response = api.criarCliente(novoCliente)
 
-                _clientes.value += novoCliente
-
                 Log.d("API: ", "Cliente adicionado com sucesso, $response")
             }
             catch (e : Exception){

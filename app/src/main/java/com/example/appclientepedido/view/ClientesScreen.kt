@@ -52,12 +52,6 @@ fun ClienteScreen(viewModel : ClienteViewModel = viewModel(), navController: Nav
     Column(
         modifier = Modifier.padding(15.dp)
     ) {
-        Button(
-            onClick = {
-                navController.navigate("procurar")
-            }
-        ) { Text("Procurar Cliente") }
-
         Text("Gerenciamento de Clientes", fontSize = 20.sp)
 
         Spacer(modifier = Modifier.height(15.dp))
@@ -117,18 +111,6 @@ fun ClienteScreen(viewModel : ClienteViewModel = viewModel(), navController: Nav
 
                                 Text(text = clientes.nome, fontSize = 15.sp)
                                 Text(text = clientes.telefone, fontSize = 15.sp)
-                            }
-                            IconButton(
-                                onClick = {
-                                    viewModel.excluirCliente(clientes.idCliente.toInt())
-                                }
-                            ) {
-                                Icon(
-                                    Icons.Default.Delete,
-                                    contentDescription = "Excluir Cliente",
-                                    tint = Color.Red
-
-                                )
                             }
                         }
                     }

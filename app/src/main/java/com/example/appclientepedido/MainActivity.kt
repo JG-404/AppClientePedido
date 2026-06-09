@@ -17,7 +17,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.appclientepedido.service.ClienteScreen
 import com.example.appclientepedido.ui.theme.AppClientePedidoTheme
+import com.example.appclientepedido.view.AdicionarClientes
+import com.example.appclientepedido.view.GerenciarClientes
 import com.example.appclientepedido.view.ProcurandoClienteScreen
+import com.example.appclientepedido.view.menu
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,11 +46,19 @@ fun AppNavigation() {
     ) {
 
         composable ("menu") {
-            ClienteScreen(navController = navController)
+            menu(navController = navController)
         }
 
         composable ("procurar") {
             ProcurandoClienteScreen(navController)
+        }
+
+        composable ("adicionar") {
+            AdicionarClientes(navController)
+        }
+
+        composable ("gerenciar") {
+            GerenciarClientes(navController)
         }
     }
 }
