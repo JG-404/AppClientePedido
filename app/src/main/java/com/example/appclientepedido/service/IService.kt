@@ -16,7 +16,7 @@ interface IService {
     @POST("clientes")
     suspend fun criarCliente(@Body cliente: Cliente): Cliente
 
-    @PUT("clientes")
+    @PUT("clientes/{id}")
     suspend fun atualizarCliente(@Path("id") id: Int, @Body cliente: Cliente): Cliente
 
     @DELETE("clientes/{id}")

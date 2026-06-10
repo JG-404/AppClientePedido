@@ -15,9 +15,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.appclientepedido.model.Cliente
 import com.example.appclientepedido.service.ClienteScreen
 import com.example.appclientepedido.ui.theme.AppClientePedidoTheme
 import com.example.appclientepedido.view.AdicionarClientes
+import com.example.appclientepedido.view.AtualizarCliente
 import com.example.appclientepedido.view.GerenciarClientes
 import com.example.appclientepedido.view.ProcurandoClienteScreen
 import com.example.appclientepedido.view.menu
@@ -49,6 +51,10 @@ fun AppNavigation() {
             menu(navController = navController)
         }
 
+        composable ("clientes") {
+            ClienteScreen(navController = navController)
+        }
+
         composable ("procurar") {
             ProcurandoClienteScreen(navController)
         }
@@ -59,6 +65,15 @@ fun AppNavigation() {
 
         composable ("gerenciar") {
             GerenciarClientes(navController)
+        }
+
+        composable("atualizar/{id}") { backStackEntry ->
+            val id = backStackEntry.arguments?.getString("id")!!.toInt()
+
+            AtualizarCliente(
+                navController = navController,
+                id = id
+            )
         }
     }
 }

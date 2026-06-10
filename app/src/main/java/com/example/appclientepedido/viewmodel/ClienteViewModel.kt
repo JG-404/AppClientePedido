@@ -7,6 +7,7 @@ import com.example.appclientepedido.model.Cliente
 import com.example.appclientepedido.service.RetrofitAppApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
@@ -19,6 +20,9 @@ class ClienteViewModel : ViewModel() {
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading : StateFlow<Boolean> = _isLoading
+
+    private val _clienteEncontrado = MutableStateFlow<Cliente?>(null)
+    val clienteEncontrado = _clienteEncontrado.asStateFlow()
 
     init{
         carregarCliente()
@@ -37,6 +41,21 @@ class ClienteViewModel : ViewModel() {
         }
     }
 
+    fun procurarCliente(id : Int){
+        viewModelScope.launch {
+            try {
+                _clienteEncontrado.value = api.getClientePorId(id)
+                Log.d("Erro?", "Passou aqui")
+            }
+            catch (e : Exception){
+                e.printStackTrace()
+            }
+            finally {
+                _isLoading.value = false
+            }
+        }
+    }
+
     fun adicionarCliente(nome: String, telefone:String, idCliente: String){
         viewModelScope.launch {
             try{
@@ -45,6 +64,24 @@ class ClienteViewModel : ViewModel() {
                 val response = api.criarCliente(novoCliente)
 
                 Log.d("API: ", "Cliente adicionado com sucesso, $response")
+            }
+            catch (e : Exception){
+                e.printStackTrace()
+            }
+            finally {
+                _isLoading.value = false
+            }
+        }
+    }
+
+    fun atualizarCliente(id : Int, idCliente: String, nome: String, telefone : String){
+        viewModelScope.launch {
+            try{
+                val clienteAtualizado = Cliente(idCliente, nome, telefone)
+
+                val response = api.atualizarCliente(id, clienteAtualizado)
+
+                Log.d("API: ", "Cliente atualizado com sucesso, $response")
             }
             catch (e : Exception){
                 e.printStackTrace()

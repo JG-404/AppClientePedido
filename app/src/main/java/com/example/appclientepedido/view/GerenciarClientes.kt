@@ -1,5 +1,7 @@
 package com.example.appclientepedido.view
 
+import android.R.attr.contentDescription
+import android.R.attr.tint
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,10 +10,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -42,10 +47,16 @@ fun GerenciarClientes(navController: NavController, viewModel: ClienteViewModel 
 
         Spacer(modifier = Modifier.height(15.dp))
 
-        Button(
-            onClick = {navController.popBackStack()}
+        IconButton(
+            onClick = {
+                navController.popBackStack()
+            }
         ) {
-            Text("Voltar")
+            Icon(
+                imageVector = Icons.Default.ArrowBack,
+                contentDescription = "Voltar",
+                modifier = Modifier.size(40.dp)
+            )
         }
 
 
@@ -74,27 +85,32 @@ fun GerenciarClientes(navController: NavController, viewModel: ClienteViewModel 
                                 Text(text = clientes.telefone, fontSize = 15.sp)
                             }
 
-                            IconButton(
-                                onClick = {
-                                //fazer ir para outra aba que vai atualizar os dados
-                            }) {
-                                Icons.Default.Delete,
-                                contentDescription = "Excluir Cliente",
-                                tint = Color.Red
-                            }
-
-                            IconButton(
-                                onClick = {
-                                    viewModel.excluirCliente(clientes.idCliente.toInt())
+                            Row(){
+                                IconButton(
+                                    onClick = {
+                                        navController.navigate("atualizar/${clientes.idCliente}")
+                                    }
+                                ) {
+                                    Icon(
+                                        Icons.Default.Edit,
+                                        contentDescription = "Atualizar Cliente",
+                                        tint = Color.Yellow
+                                    )
                                 }
-                            ) {
-                                Icon(
-                                    Icons.Default.Delete,
-                                    contentDescription = "Excluir Cliente",
-                                    tint = Color.Red
 
-                                )
+                                IconButton(
+                                    onClick = {
+                                        viewModel.excluirCliente(clientes.idCliente.toInt())
+                                    }
+                                ) {
+                                    Icon(
+                                        Icons.Default.Delete,
+                                        contentDescription = "Excluir Cliente",
+                                        tint = Color.Red
+                                    )
+                                }
                             }
+
                         }
                     }
                 }

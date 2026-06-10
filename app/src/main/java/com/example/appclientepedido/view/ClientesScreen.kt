@@ -9,10 +9,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -42,49 +45,26 @@ import com.example.appclientepedido.viewmodel.ClienteViewModel
 @Composable
 fun ClienteScreen(viewModel : ClienteViewModel = viewModel(), navController: NavController){
 
-    var nomeInput by remember{ mutableStateOf("") }
-
-    var telefoneInput by remember{ mutableStateOf("") }
-
     val isLoading by viewModel.isLoading.collectAsState()
     val clientes by viewModel.clientes.collectAsState()
 
     Column(
         modifier = Modifier.padding(15.dp)
     ) {
-        Text("Gerenciamento de Clientes", fontSize = 20.sp)
 
         Spacer(modifier = Modifier.height(15.dp))
 
-        //formulario apra incluir cliente
-
-        OutlinedTextField(
-            value = nomeInput,
-            onValueChange = {nomeInput = it},
-            label = {Text("Nome do Cliente")},
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        Spacer(modifier = Modifier.height(15.dp))
-
-        OutlinedTextField(
-            value = telefoneInput,
-            onValueChange = {telefoneInput = it},
-            label = {Text("Telefone")},
-            modifier = Modifier.fillMaxWidth()
-        )
-        Spacer(modifier = Modifier.height(15.dp))
-
-        Button(
+        IconButton(
             onClick = {
-                if (nomeInput.isNotBlank() && telefoneInput.isNotBlank()){
-                    viewModel.adicionarCliente(nome = nomeInput, telefone = telefoneInput, idCliente = "xd")
-                }
+                navController.popBackStack()
             }
         ) {
-            Text("Adicionar Cliente")
+            Icon(
+                imageVector = Icons.Default.ArrowBack,
+                contentDescription = "Voltar",
+                modifier = Modifier.size(40.dp)
+            )
         }
-        Spacer(modifier = Modifier.height(15.dp))
 
         if (isLoading){
             CircularProgressIndicator(
